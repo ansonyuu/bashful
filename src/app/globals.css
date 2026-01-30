@@ -3,24 +3,307 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Normal Design System Colors */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #FBFBFB;
+  --color-bg-tertiary: #F5F5F5;
+
+  --color-foreground: #000000;
+  --color-foreground-secondary: #070707;
+  --color-foreground-muted: #5E5E5E;
+
+  --color-border: #F2F2F2;
+  --color-border-dark: #DDDDDD;
+
+  /* Bashful Brand Colors - Burgundy/Wine + Gold */
+  --color-burgundy: #7A2E42;
+  --color-burgundy-light: #9E4A5F;
+  --color-burgundy-dark: #5C1F30;
+  --color-gold: #C4883A;
+  --color-gold-light: #D9A55C;
+  --color-cream: #F5F0EB;
+
+  /* Typography variables */
+  --ty-6xl-size: 64px;
+  --ty-6xl-line: 70.4px;
+
+  --ty-3xl-size: 32px;
+  --ty-3xl-line: 35.2px;
+
+  --ty-xl-size: 20px;
+  --ty-xl-line: 30px;
+
+  --ty-lg-size: 18px;
+  --ty-lg-line: 27px;
+
+  --ty-base-size: 16px;
+  --ty-base-line: 24px;
+
+  --ty-sm-size: 14px;
+  --ty-sm-line: 20px;
+
+  --ty-xs-size: 12px;
+  --ty-xs-line: 18px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-alliance-no2);
   --font-mono: var(--font-geist-mono);
+
+  /* Bashful Brand Colors */
+  --color-burgundy-900: #3D1721;
+  --color-burgundy-800: #5C1F30;
+  --color-burgundy-700: #7A2E42;
+  --color-burgundy-600: #9E4A5F;
+  --color-burgundy-500: #B5637A;
+  --color-burgundy-400: #CC7C93;
+  --color-burgundy-300: #D99AAD;
+  --color-burgundy-200: #E6B8C6;
+  --color-burgundy-100: #F2D6DF;
+  --color-burgundy-50: #FAF0F3;
+
+  --color-gold-900: #5C3D15;
+  --color-gold-800: #7A521D;
+  --color-gold-700: #9A6824;
+  --color-gold-600: #C4883A;
+  --color-gold-500: #D9A55C;
+  --color-gold-400: #E5BC7D;
+  --color-gold-300: #F0D39E;
+  --color-gold-200: #F7E4BF;
+  --color-gold-100: #FBF1DF;
+  --color-gold-50: #FDF8EF;
+
+  --color-martian-red-700: #B21700;
+  --color-martian-red-600: #CC2200;
+  --color-martian-red-50: #FBE9E7;
+
+  --color-harvest-brown-700: #8B4F00;
+  --color-harvest-brown-500: #C67100;
+  --color-harvest-brown-50: #FFF3E0;
+
+  --color-compliance-neutral-900: #000000;
+  --color-compliance-neutral-800: #2E2E2E;
+  --color-compliance-neutral-700: #393939;
+  --color-compliance-neutral-600: #5E5E5E;
+  --color-compliance-neutral-500: #868686;
+  --color-compliance-neutral-400: #DDDDDD;
+  --color-compliance-neutral-300: #E8E8E8;
+  --color-compliance-neutral-200: #F2F2F2;
+  --color-compliance-neutral-100: #FBFBFB;
+  --color-compliance-neutral-50: #FFFFFF;
 }
 
+/* Disable automatic dark color flip; keep light theme */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(122, 46, 66, 0.2);
+  color: var(--color-foreground);
+}
+
+/* Typography utilities */
+.ty-6xl {
+  font-family: var(--font-acid-grotesk), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-6xl-size);
+  line-height: var(--ty-6xl-line);
+  font-weight: 700;
+}
+
+.ty-3xl {
+  font-family: var(--font-acid-grotesk), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-3xl-size);
+  line-height: var(--ty-3xl-line);
+  font-weight: 700;
+}
+
+.ty-xl {
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-xl-size);
+  line-height: var(--ty-xl-line);
+  font-weight: 500;
+}
+
+.ty-lg {
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-lg-size);
+  line-height: var(--ty-lg-line);
+  font-weight: 400;
+}
+
+.ty-base {
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-base-size);
+  line-height: var(--ty-base-line);
+  font-weight: 400;
+}
+
+.ty-sm {
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-sm-size);
+  line-height: var(--ty-sm-line);
+  font-weight: 400;
+}
+
+.ty-xs {
+  font-family: var(--font-alliance-no2), Arial, Helvetica, sans-serif;
+  font-size: var(--ty-xs-size);
+  line-height: var(--ty-xs-line);
+  font-weight: 400;
+}
+
+/* Button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  color: #FBFBFB;
+  padding: 0 1.5rem;
+  height: 2.5rem;
+  font-size: var(--ty-sm-size);
+  line-height: var(--ty-sm-line);
+  border: 1px solid rgba(0, 0, 0, 0.37);
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.12);
+  position: relative;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #2E2E2E;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset -2px 0px 0px 0px #808080, inset 0px -2px 0px 0px #808080;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  color: #393939;
+  padding: 0 1.5rem;
+  height: 2.5rem;
+  font-size: var(--ty-sm-size);
+  line-height: var(--ty-sm-line);
+  border: 1px solid #000000;
+  position: relative;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #FBFBFB;
+}
+
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset -2px 0px 0px 0px #808080, inset 0px -2px 0px 0px #808080;
+}
+
+/* Card styles */
+.card {
+  background-color: #FBFBFB;
+  border: 1px solid #F2F2F2;
+  border-radius: 12px;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Input styles */
+.input-field {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--ty-sm-size);
+  line-height: var(--ty-sm-line);
+  background-color: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input-field:focus {
+  border-color: #7A2E42;
+  box-shadow: 0 0 0 1px #7A2E42;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-size: var(--ty-xs-size);
+  line-height: var(--ty-xs-line);
+  border-radius: 4px;
+  border: 1px solid;
+}
+
+.badge-success {
+  background-color: #FBF1DF;
+  color: #7A521D;
+  border-color: #E5BC7D;
+}
+
+.badge-active {
+  background-color: #FAF0F3;
+  color: #7A2E42;
+  border-color: #D99AAD;
+}
+
+.badge-info {
+  background-color: #FBFBFB;
+  color: #393939;
+  border-color: #E8E8E8;
+}
+
+/* Status indicator */
+.status-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.status-indicator.active {
+  background-color: #7A2E42;
+}
+
+.status-indicator.inactive {
+  background-color: #868686;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  width: 100%;
+  background-color: #F2F2F2;
 }
